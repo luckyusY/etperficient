@@ -1,11 +1,40 @@
 /* ==========================================================================
-   ET PERFICIENT LTD - INTERACTIVE JAVASCRIPT (MULTI-PAGE & MOBILE READY)
+   ET PERFICIENT LTD - ADVANCED INTERACTIVE UI JAVASCRIPT
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
 
     // ----------------------------------------------------------------------
-    // 1. Theme Toggle (Dark / Light Mode across all pages)
+    // 1. Scroll Progress Bar Top Indicator
+    // ----------------------------------------------------------------------
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress-bar';
+    progressBar.id = 'scrollProgress';
+    document.body.prepend(progressBar);
+
+    window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        progressBar.style.width = scrolled + '%';
+    });
+
+    // ----------------------------------------------------------------------
+    // 2. Radial Gloss Light Effect on Cards
+    // ----------------------------------------------------------------------
+    const glassCards = document.querySelectorAll('.glass-card');
+    glassCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    // ----------------------------------------------------------------------
+    // 3. Theme Toggle (Dark / Light Mode)
     // ----------------------------------------------------------------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const htmlEl = document.documentElement;
@@ -38,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 2. Mobile Navigation Drawer & Backdrop
+    // 4. Mobile Navigation Drawer & Backdrop
     // ----------------------------------------------------------------------
     const mobileToggleBtn = document.getElementById('mobileToggle');
     const navMenu = document.getElementById('navMenu');
@@ -68,9 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', toggleMobileMenu);
     if (navBackdrop) navBackdrop.addEventListener('click', closeMobileMenu);
 
-    // ----------------------------------------------------------------------
-    // 3. Active Nav Link Detection for Multi-page
-    // ----------------------------------------------------------------------
+    // Active nav link highlight for multi-page
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
         const linkHref = link.getAttribute('href');
@@ -82,33 +109,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------------------------
-    // 4. Scope of Services Filtering Tabs
+    // 5. Live Search & Category Filtering for Services
     // ----------------------------------------------------------------------
+    const serviceSearchInput = document.getElementById('serviceSearchInput');
     const tabBtns = document.querySelectorAll('.tab-btn');
     const serviceCards = document.querySelectorAll('.service-card');
+
+    let activeFilter = 'all';
+
+    function filterServices() {
+        const searchQuery = serviceSearchInput ? serviceSearchInput.value.toLowerCase().trim() : '';
+
+        serviceCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            const cardText = card.textContent.toLowerCase();
+
+            const matchesCategory = (activeFilter === 'all' || category === activeFilter);
+            const matchesSearch = (searchQuery === '' || cardText.includes(searchQuery));
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = 'flex';
+                card.style.animation = 'fadeIn 0.4s ease forwards';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
 
     if (tabBtns.length > 0) {
         tabBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 tabBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-
-                const filter = btn.getAttribute('data-filter');
-
-                serviceCards.forEach(card => {
-                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                        card.style.display = 'flex';
-                        card.style.animation = 'fadeIn 0.4s ease forwards';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
+                activeFilter = btn.getAttribute('data-filter');
+                filterServices();
             });
         });
     }
 
+    if (serviceSearchInput) {
+        serviceSearchInput.addEventListener('input', filterServices);
+    }
+
     // ----------------------------------------------------------------------
-    // 5. Outsourcing ROI Savings Calculator
+    // 6. Outsourcing ROI Calculator with RWF / USD Currency Switcher
     // ----------------------------------------------------------------------
     const staffCountInput = document.getElementById('staffCount');
     const staffValSpan = document.getElementById('staffVal');
@@ -120,6 +164,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const savingsBarEl = document.getElementById('savingsBar');
     const savingsPctEl = document.getElementById('savingsPct');
 
+    const currRwfBtn = document.getElementById('currRWF');
+    const currUsdBtn = document.getElementById('currUSD');
+
+    let currentCurrency = 'RWF';
+    const RWF_TO_USD = 1350; // Exchange rate conversion factor
+
     if (staffCountInput && avgSalaryInput) {
         function calculateROI() {
             const staffCount = parseInt(staffCountInput.value) || 1;
@@ -128,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (staffValSpan) staffValSpan.textContent = staffCount;
 
             const annualBaseSalary = staffCount * avgMonthlySalary * 12;
-            const inHouseAnnualTotal = annualBaseSalary * 1.35; // 35% statutory & benefits overheads
+            const inHouseAnnualTotal = annualBaseSalary * 1.35; // 35% statutory overheads
 
             const baseRetainerMonthly = 350000;
             const etPerficientMonthly = baseRetainerMonthly + ((staffCount - 1) * 150000);
@@ -137,16 +187,38 @@ document.addEventListener('DOMContentLoaded', () => {
             const netAnnualSavings = inHouseAnnualTotal - etPerficientAnnualTotal;
             const savingsPercentage = Math.round((netAnnualSavings / inHouseAnnualTotal) * 100);
 
-            if (inHouseTotalEl) inHouseTotalEl.textContent = formatCurrency(inHouseAnnualTotal) + ' RWF';
-            if (etPerficientTotalEl) etPerficientTotalEl.textContent = formatCurrency(etPerficientAnnualTotal) + ' RWF';
-            if (netSavingsEl) netSavingsEl.textContent = formatCurrency(netAnnualSavings) + ' RWF';
+            if (currentCurrency === 'USD') {
+                if (inHouseTotalEl) inHouseTotalEl.textContent = '$' + formatNumber(inHouseAnnualTotal / RWF_TO_USD) + ' USD';
+                if (etPerficientTotalEl) etPerficientTotalEl.textContent = '$' + formatNumber(etPerficientAnnualTotal / RWF_TO_USD) + ' USD';
+                if (netSavingsEl) netSavingsEl.textContent = '$' + formatNumber(netAnnualSavings / RWF_TO_USD) + ' USD';
+            } else {
+                if (inHouseTotalEl) inHouseTotalEl.textContent = formatNumber(inHouseAnnualTotal) + ' RWF';
+                if (etPerficientTotalEl) etPerficientTotalEl.textContent = formatNumber(etPerficientAnnualTotal) + ' RWF';
+                if (netSavingsEl) netSavingsEl.textContent = formatNumber(netAnnualSavings) + ' RWF';
+            }
 
             if (savingsBarEl) savingsBarEl.style.width = `${Math.min(savingsPercentage, 100)}%`;
             if (savingsPctEl) savingsPctEl.textContent = `Save up to ~${savingsPercentage}% annually with ET Perficient`;
         }
 
-        function formatCurrency(amount) {
+        function formatNumber(amount) {
             return Math.round(amount).toLocaleString('en-US');
+        }
+
+        if (currRwfBtn && currUsdBtn) {
+            currRwfBtn.addEventListener('click', () => {
+                currRwfBtn.classList.add('active');
+                currUsdBtn.classList.remove('active');
+                currentCurrency = 'RWF';
+                calculateROI();
+            });
+
+            currUsdBtn.addEventListener('click', () => {
+                currUsdBtn.classList.add('active');
+                currRwfBtn.classList.remove('active');
+                currentCurrency = 'USD';
+                calculateROI();
+            });
         }
 
         staffCountInput.addEventListener('input', calculateROI);
@@ -155,7 +227,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 6. Modal Dialog & Quote Handling
+    // 7. Floating WhatsApp Chat Widget
+    // ----------------------------------------------------------------------
+    const waBtn = document.createElement('a');
+    waBtn.className = 'whatsapp-float-btn';
+    waBtn.href = 'https://wa.me/250781932284?text=Hello%20ET%20Perficient%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20services.';
+    waBtn.target = '_blank';
+    waBtn.title = 'Chat with ICPAR Accountants on WhatsApp';
+    waBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i>';
+    document.body.appendChild(waBtn);
+
+    // ----------------------------------------------------------------------
+    // 8. Modal Dialog & Quote Handling
     // ----------------------------------------------------------------------
     const quoteModal = document.getElementById('quoteModal');
     const openQuoteModalBtn = document.getElementById('openQuoteModalBtn');
@@ -185,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 7. Form Submission & Toast Notifications
+    // 9. Toast Notifications & Form Handler
     // ----------------------------------------------------------------------
     const toast = document.getElementById('toastNotification');
     const toastMsg = document.getElementById('toastMessage');
