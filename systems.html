@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Software & Systems | ET Perficient Ltd</title>
+    <meta name="description" content="ET Perficient Ltd specializes in Odoo ERP, QuickBooks, Sage Pastel, Tally Prime, Busy Accounting, and MS Excel setup and financial reconciliation in Rwanda.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-et">ET</span>
+                <span class="logo-perficient">PERficient</span>
+                <span class="logo-badge">LTD</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="about.html" class="nav-link"><i class="fa-solid fa-building"></i> About Us</a>
+                <a href="services.html" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Services</a>
+                <a href="calculator.html" class="nav-link"><i class="fa-solid fa-calculator"></i> ROI Calculator</a>
+                <a href="systems.html" class="nav-link active"><i class="fa-solid fa-laptop-code"></i> Systems</a>
+                <a href="contact.html" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn btn-primary nav-cta" id="openQuoteModalBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Get Free Quote
+                </button>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Mobile Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <!-- Page Banner -->
+    <section class="page-header-banner">
+        <div class="container text-center">
+            <h1 class="page-title">Supported Financial Systems & ERPs</h1>
+            <p class="page-breadcrumb"><a href="index.html">Home</a> &sol; Systems</p>
+        </div>
+    </section>
+
+    <!-- Supported Systems & ERPs -->
+    <section class="section" id="systems">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">SYSTEMS & SOFTWARE EXPERTISE</span>
+                <h2 class="section-title">We Master Your Financial Technology Stack</h2>
+                <p class="section-description">
+                    Our personnel are proficient across major global accounting and ERP software packages. We set up, migrate, reconcile, and manage your financial records smoothly.
+                </p>
+            </div>
+
+            <div class="systems-grid">
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-purple">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h3>Odoo ERP</h3>
+                    <p>Full implementation, accounting module setup, inventory integration, and automated reporting.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-emerald">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3>QuickBooks</h3>
+                    <p>Online & Desktop configuration, multi-currency ledger, bank feeds, and invoice automation.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-blue">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h3>Microsoft Excel</h3>
+                    <p>Advanced financial modeling, automated macros, pivot reports, and projected cash flow sheets.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-rose">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3>Tally Prime</h3>
+                    <p>GST/VAT compliant bookkeeping, inventory tracking, statutory reports, and batch entry.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-gold">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Sage Pastel</h3>
+                    <p>Enterprise accounting management, customer aging reports, and statutory audit readiness.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-cyan">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3>Busy Accounting</h3>
+                    <p>Comprehensive business management software setup for retail, manufacturing, and trading.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Modal -->
+    <div class="modal-backdrop" id="quoteModal">
+        <div class="modal-card glass-card">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-signature text-gold"></i> Request a Free Consultation</h3>
+                <p>Submit your inquiry below and our ICPAR accountants in Kigali will reach out within 24 hours.</p>
+            </div>
+            <form id="modalForm" class="modal-form">
+                <div class="form-group">
+                    <label for="modalName">Full Name *</label>
+                    <input type="text" id="modalName" class="form-control" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="modalPhone">Phone / WhatsApp *</label>
+                    <input type="tel" id="modalPhone" class="form-control" required placeholder="+250 78X XXX XXX">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email Address *</label>
+                    <input type="email" id="modalEmail" class="form-control" required placeholder="you@company.rw">
+                </div>
+                <div class="form-group">
+                    <label for="modalDetails">Service Requirements</label>
+                    <textarea id="modalDetails" class="form-control" rows="3" placeholder="Tell us about your business scope and requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Request Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <div class="toast-message" id="toastMessage">Request sent successfully!</div>
+    </div>
+
+    <!-- Mobile Bottom Floating CTA Bar -->
+    <div class="mobile-sticky-cta">
+        <div class="mobile-cta-grid">
+            <a href="tel:+250781932284" class="btn btn-outline" style="min-height: 44px; padding: 8px 12px; font-size: 0.85rem;"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <button class="btn btn-primary" id="mobileQuoteBtn" style="min-height: 44px; padding: 8px 12px; font-size: 0.85rem;"><i class="fa-solid fa-paper-plane"></i> Get Quote</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <a href="index.html" class="brand-logo">
+                    <span class="logo-et">ET</span>
+                    <span class="logo-perficient">PERficient</span>
+                    <span class="logo-badge">LTD</span>
+                </a>
+                <p class="footer-text">
+                    Professional consultancy firm in Kigali, Rwanda specializing in Accounting, Tax, Audit, Bookkeeping, Payroll, and IT Solutions. ICPAR Registered Practice.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Scope of Services</a></li>
+                    <li><a href="calculator.html">ROI Savings Calculator</a></li>
+                    <li><a href="systems.html">Software Systems</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Core Expertise</h4>
+                <ul class="footer-links">
+                    <li><a href="services.html">Financial Statements</a></li>
+                    <li><a href="services.html">Tax & RRA Declarations</a></li>
+                    <li><a href="services.html">Statutory & Project Audits</a></li>
+                    <li><a href="services.html">Payroll Processing</a></li>
+                    <li><a href="services.html">IT & Digital Advisory</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Kigali Head Office</h4>
+                <p><i class="fa-solid fa-location-dot text-gold"></i> Kigali, Rwanda</p>
+                <p><i class="fa-solid fa-phone text-gold"></i> +250 781 932 284</p>
+                <p><i class="fa-solid fa-envelope text-gold"></i> etperfecto2020@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <p>&copy; 2026 ET Perficient Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
