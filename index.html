@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ET Perficient Ltd | Accounting, Audit, Tax & Advisory Services in Kigali, Rwanda</title>
+    <meta name="description" content="ET Perficient Ltd is an ICPAR-registered professional consultancy firm in Kigali, Rwanda specializing in Accounting, Tax Compliance, Audit, Bookkeeping, Payroll, IT & Business Advisory Services.">
+    <meta name="keywords" content="ET Perficient, Accounting Rwanda, Tax Compliance Kigali, Audit Firm Rwanda, ICPAR Accountant, Bookkeeping Kigali, Nsengiyumva Theoneste, Baker Tilly partner">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <span class="logo-et">ET</span>
+                <span class="logo-perficient">PERficient</span>
+                <span class="logo-badge">LTD</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#about" class="nav-link"><i class="fa-solid fa-building"></i> About</a>
+                <a href="#services" class="nav-link"><i class="fa-solid fa-chart-pie"></i> Scope of Services</a>
+                <a href="#calculator" class="nav-link"><i class="fa-solid fa-calculator"></i> ROI Calculator</a>
+                <a href="#systems" class="nav-link"><i class="fa-solid fa-laptop-code"></i> Systems</a>
+                <a href="#leadership" class="nav-link"><i class="fa-solid fa-user-tie"></i> Leadership</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn btn-primary nav-cta" id="openQuoteModalBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Get Free Quote
+                </button>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="icpar-badge">
+                    <i class="fa-solid fa-certificate text-gold"></i>
+                    <span>ICPAR Registered Accountants Practice</span>
+                </div>
+                <h1 class="hero-title">
+                    Excellence in <span class="text-gradient-gold">Financial Management</span> & Strategic Advisory
+                </h1>
+                <p class="hero-subtitle">
+                    To be the trusted partner of choice for businesses seeking world-class Accounting, Tax Compliance, Statutory Audit, Payroll, and IT Solutions in Kigali, Rwanda.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" id="heroQuoteBtn">
+                        <i class="fa-solid fa-calculator"></i> Calculate Outsourcing Savings
+                    </button>
+                    <a href="#services" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-list-check"></i> Explore Our Services
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="100">100%</span>
+                        <span class="stat-label">Tax & RRA Compliance</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">ICPAR</span>
+                        <span class="stat-label">Certified Professionals</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="6">6+</span>
+                        <span class="stat-label">Supported ERP Systems</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Advisory Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-media">
+                <div class="glass-card hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1000&q=80" alt="Financial Advisory & Accounting in Kigali" class="hero-img">
+                    <div class="hero-floating-card top-left">
+                        <i class="fa-solid fa-shield-halved icon-gold"></i>
+                        <div>
+                            <h4>Risk Managed</h4>
+                            <p>Full Tax Defense & Audit Safety</p>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card bottom-right">
+                        <i class="fa-solid fa-chart-line icon-blue"></i>
+                        <div>
+                            <h4>Strategic Growth</h4>
+                            <p>Maximized Business Profitability</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are & Core Values Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">WHO WE ARE</span>
+                <h2 class="section-title">Professional Consultancy Firm in Kigali, Rwanda</h2>
+                <p class="section-description">
+                    ET Perficient Ltd is a premier professional consultancy providing insightful financial solutions for small, medium, and large enterprises. We help clients manage risk, enhance performance, and achieve sustainable growth.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card mission-card">
+                    <div class="card-icon-box bg-gold">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h3>OUR VISION</h3>
+                    <p>
+                        To be recognised as one of the leading global Business Consultancy, Bookkeeping, Advisory Consulting Organisations and IT Solutions, providing extraordinary, high-quality, fast, and accurate services exuding the highest degree of professionalism.
+                    </p>
+                </div>
+
+                <div class="glass-card mission-card highlight-border">
+                    <div class="card-icon-box bg-blue">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>OUR MISSION</h3>
+                    <p>
+                        To provide exceptional Business Consultancy, Bookkeeping services and IT Solutions to our clients, handling their affairs with the highest confidentiality and professionalism. We are committed to providing fast, accurate responses to meet deadlines, prevent fines, and increase profitability.
+                    </p>
+                </div>
+
+                <div class="glass-card mission-card">
+                    <div class="card-icon-box bg-emerald">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3>ICPAR ACCREDITATION</h3>
+                    <p>
+                        Our accountants are certified members of the <strong>Institute of Certified Public Accountants of Rwanda (ICPAR)</strong>. We adhere strictly to International Accounting Standards (IAS/IFRS) and International Standards on Auditing (ISA).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Core Values -->
+            <div class="core-values-wrapper">
+                <h3 class="subsection-title text-center">Our Core Values</h3>
+                <div class="values-grid">
+                    <div class="value-item">
+                        <i class="fa-solid fa-crown value-icon text-gold"></i>
+                        <h4>THE CLIENT FIRST</h4>
+                        <p>The Client is King. We treat every client with utmost warmth, respect, and customized solutions.</p>
+                        <blockquote class="quote-text">"Being nice to people is a peaceful way to live..." – Michelangelo</blockquote>
+                    </div>
+                    <div class="value-item">
+                        <i class="fa-solid fa-gem value-icon text-blue"></i>
+                        <h4>EXCELLENCE</h4>
+                        <p>Being outstanding and giving the best service possible to every client we serve.</p>
+                        <blockquote class="quote-text">"Excellence is doing ordinary things, Extraordinarily well." – John W. Gardner</blockquote>
+                    </div>
+                    <div class="value-item">
+                        <i class="fa-solid fa-scale-balanced value-icon text-emerald"></i>
+                        <h4>INTEGRITY</h4>
+                        <p>Doing the right thing, acting honest, truthful, accurate, and morally upright at all times.</p>
+                        <blockquote class="quote-text">"Develop your character so that you are a person of integrity." – Peter Cain</blockquote>
+                    </div>
+                    <div class="value-item">
+                        <i class="fa-solid fa-handshake value-icon text-purple"></i>
+                        <h4>RESPECT & TEAMWORK</h4>
+                        <p>Valuing everyone's contribution and achieving extraordinary results together through cooperation.</p>
+                        <blockquote class="quote-text">"Teamwork is the secret that makes common people achieve uncommon results."</blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scope of Services -->
+    <section class="section services-section bg-surface" id="services">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">SCOPE OF SERVICES</span>
+                <h2 class="section-title">Comprehensive Financial & IT Consultancy</h2>
+                <p class="section-description">
+                    Tailored financial, tax, audit, and technology services to streamline operations and ensure total regulatory compliance.
+                </p>
+            </div>
+
+            <!-- Service Filter Tabs -->
+            <div class="service-tabs" id="serviceTabs">
+                <button class="tab-btn active" data-filter="all">All Services</button>
+                <button class="tab-btn" data-filter="accounting">Accounting & Bookkeeping</button>
+                <button class="tab-btn" data-filter="tax">Taxation & PAYE</button>
+                <button class="tab-btn" data-filter="audit">Audit & Assurance</button>
+                <button class="tab-btn" data-filter="payroll">Payroll Services</button>
+                <button class="tab-btn" data-filter="it">IT & Digital Solutions</button>
+                <button class="tab-btn" data-filter="risk">Risk & Advisory</button>
+            </div>
+
+            <div class="services-grid" id="servicesGrid">
+                
+                <!-- Accounting & Bookkeeping -->
+                <div class="service-card glass-card" data-category="accounting">
+                    <div class="service-header">
+                        <i class="fa-solid fa-book-bookmark service-icon text-gold"></i>
+                        <h3>Accounting & Bookkeeping</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Data entry and financial processing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Accounts payable management & credit control</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Accounts receivable management & debt collection</li>
+                        <li><i class="fa-solid fa-circle-check"></i> General ledger & Petty Cash Reconciliation</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Bank & Credit Card Reconciliation</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Balance Sheet, Income & Cash Flow Statements</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Fixed Asset & Inventory Management</li>
+                    </ul>
+                </div>
+
+                <!-- Taxation Services -->
+                <div class="service-card glass-card" data-category="tax">
+                    <div class="service-header">
+                        <i class="fa-solid fa-file-invoice-dollar service-icon text-blue"></i>
+                        <h3>Taxation Services (RRA)</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Corporate Income Tax (CIT) computation & filing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Personal Income Tax (PIT) declarations</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Pay As You Earn (PAYE) compliance</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Other Withholding Taxes (OWHT)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Value Added Tax (VAT) declarations & audit defense</li>
+                        <li><i class="fa-solid fa-circle-check"></i> RRA Tax Audit representation & penalty prevention</li>
+                    </ul>
+                </div>
+
+                <!-- Audit & Assurance -->
+                <div class="service-card glass-card" data-category="audit">
+                    <div class="service-header">
+                        <i class="fa-solid fa-magnifying-glass-chart service-icon text-emerald"></i>
+                        <h3>Audit & Assurance</h3>
+                    </div>
+                    <p class="service-note">
+                        <i class="fa-solid fa-circle-info"></i> Statutory audits outsourced to independent partner <strong>Baker Tilly Meralis CPA Ltd</strong>.
+                    </p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Statutory & Financial Statement Audits</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Donor-Funded & Project Audits</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Special Investigations & Forensic Audits</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Value for Money (VfM) Audits</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Agreed-Upon Procedures (AUP) reviews</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Systems & Procurement Audits</li>
+                    </ul>
+                </div>
+
+                <!-- Payroll Services -->
+                <div class="service-card glass-card" data-category="payroll">
+                    <div class="service-header">
+                        <i class="fa-solid fa-users-gear service-icon text-purple"></i>
+                        <h3>Payroll Management</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> End-to-end Payroll Processing & payslips</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Leave management & statutory calculations</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Severance pay & terminal benefit calculations</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Monthly PAYE & RSSB calculations and filing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Confidential salary disbursement handling</li>
+                    </ul>
+                </div>
+
+                <!-- IT & Digital Services -->
+                <div class="service-card glass-card" data-category="it">
+                    <div class="service-header">
+                        <i class="fa-solid fa-network-wired service-icon text-cyan"></i>
+                        <h3>IT & Digital Solutions</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Accounting software deployment & setup</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Technology platforms & ERP integration</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Big data & financial analytics dashboard</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Digital solutions for paperless invoicing</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Digital transformation advisory for SMEs</li>
+                    </ul>
+                </div>
+
+                <!-- Risk & Business Advisory -->
+                <div class="service-card glass-card" data-category="risk">
+                    <div class="service-header">
+                        <i class="fa-solid fa-shield-virus service-icon text-rose"></i>
+                        <h3>Risk & Strategic Advisory</h3>
+                    </div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Business recovery & corporate restructuring</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Operational & Cyber risk assessment</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Financial risk mitigation & cash flow forecasting</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Regulatory risk & compliance framework</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Strategic & reputational risk management</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Additional Services Banner -->
+            <div class="additional-services-box glass-card">
+                <h3><i class="fa-solid fa-circle-plus text-gold"></i> Additional Services Offered</h3>
+                <div class="add-services-chips">
+                    <span>Contracts Management</span>
+                    <span>Records Management & Archiving</span>
+                    <span>Projected Cash Flows for Bank Loans</span>
+                    <span>New Company Registration & Deregistration</span>
+                    <span>Annual Company Returns</span>
+                    <span>Business Plan Drafting</span>
+                    <span>Basic Financial Training for Staff</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Outsource & ROI Calculator -->
+    <section class="section calculator-section" id="calculator">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">WHY OUTSOURCE TO US?</span>
+                <h2 class="section-title">Interactive Outsourcing Cost Savings Calculator</h2>
+                <p class="section-description">
+                    Hiring full-time in-house accounting staff is costly. See how much your enterprise can save on recruitment, PAYE tax burdens, health benefits, and office space by outsourcing to ET Perficient Ltd.
+                </p>
+            </div>
+
+            <div class="calculator-grid">
+                <!-- Calculator Inputs -->
+                <div class="glass-card calc-card">
+                    <h3><i class="fa-solid fa-sliders text-gold"></i> Configure Your In-House Team</h3>
+                    
+                    <div class="form-group">
+                        <label for="staffCount">Number of In-House Accounting Staff: <span id="staffVal" class="text-gold font-bold">2</span></label>
+                        <input type="range" id="staffCount" min="1" max="10" value="2" class="slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="avgSalary">Average Monthly Gross Salary per Employee (RWF):</label>
+                        <input type="number" id="avgSalary" value="450000" step="50000" class="form-control">
+                    </div>
+
+                    <div class="benefits-savings-list">
+                        <h4>Outsourcing Eliminates Overhead Expenses:</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-check text-emerald"></i> Health & Fringe Benefits Expenses</li>
+                            <li><i class="fa-solid fa-check text-emerald"></i> Heavy PAYE & Statutory RSSB Burdens</li>
+                            <li><i class="fa-solid fa-check text-emerald"></i> Recruitment, Hiring & Training Costs</li>
+                            <li><i class="fa-solid fa-check text-emerald"></i> Severance & Leave Days Payments when staff leaves</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Calculator Output -->
+                <div class="glass-card calc-card result-card">
+                    <h3><i class="fa-solid fa-coins text-gold"></i> Estimated Savings Breakdown</h3>
+
+                    <div class="cost-comparison">
+                        <div class="cost-box inhouse-box">
+                            <span class="cost-title">In-House Estimated Annual Cost</span>
+                            <span class="cost-amount text-rose" id="inHouseTotal">14,580,000 RWF</span>
+                            <small class="cost-sub">Salary + 35% statutory & fringe overheads</small>
+                        </div>
+
+                        <div class="cost-box outsourced-box">
+                            <span class="cost-title">ET Perficient Retainer Fee (Est.)</span>
+                            <span class="cost-amount text-gold" id="etPerficientTotal">6,000,000 RWF</span>
+                            <small class="cost-sub">All-inclusive professional package</small>
+                        </div>
+                    </div>
+
+                    <div class="savings-highlight">
+                        <span class="savings-label">Your Net Annual Cost Savings:</span>
+                        <span class="savings-amount text-emerald" id="netSavings">8,580,000 RWF</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar" id="savingsBar" style="width: 58%;"></div>
+                        </div>
+                        <span class="savings-pct text-gold" id="savingsPct">Save up to ~58% annually</span>
+                    </div>
+
+                    <button class="btn btn-primary btn-block" id="calcQuoteBtn">
+                        <i class="fa-solid fa-file-contract"></i> Request Custom Quote Based On This Estimate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Engagement Models -->
+            <div class="engagement-models-grid">
+                <div class="glass-card engagement-card">
+                    <div class="engagement-badge bg-blue"><i class="fa-solid fa-building-user"></i> OPTION A</div>
+                    <h3>Full Remote Outsourcing</h3>
+                    <p>We collect your financial documents, receipts, and files, process them at our ET Perficient offices, and deliver accurate, audit-ready financial statements on schedule.</p>
+                </div>
+                <div class="glass-card engagement-card">
+                    <div class="engagement-badge bg-emerald"><i class="fa-solid fa-user-check"></i> OPTION B</div>
+                    <h3>On-Site Officer Placement</h3>
+                    <p>We provide a qualified, ICPAR-supervised accounting officer stationed directly at your business premises for daily ledger management and real-time operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Supported Systems & ERPs -->
+    <section class="section systems-section bg-surface" id="systems">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">SYSTEMS & SOFTWARE EXPERTISE</span>
+                <h2 class="section-title">We Master Your Financial Technology Stack</h2>
+                <p class="section-description">
+                    Our personnel are proficient across major global accounting and ERP software packages. We set up, migrate, reconcile, and manage your financial records smoothly.
+                </p>
+            </div>
+
+            <div class="systems-grid">
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-purple">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h3>Odoo ERP</h3>
+                    <p>Full implementation, accounting module setup, inventory integration, and automated reporting.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-emerald">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3>QuickBooks</h3>
+                    <p>Online & Desktop configuration, multi-currency ledger, bank feeds, and invoice automation.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-blue">
+                        <i class="fa-solid fa-file-excel"></i>
+                    </div>
+                    <h3>Microsoft Excel</h3>
+                    <p>Advanced financial modeling, automated macros, pivot reports, and projected cash flow sheets.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-rose">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3>Tally Prime</h3>
+                    <p>GST/VAT compliant bookkeeping, inventory tracking, statutory reports, and batch entry.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-gold">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Sage Pastel</h3>
+                    <p>Enterprise accounting management, customer aging reports, and statutory audit readiness.</p>
+                </div>
+
+                <div class="glass-card system-card">
+                    <div class="system-icon-box bg-cyan">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+                    <h3>Busy Accounting</h3>
+                    <p>Comprehensive business management software setup for retail, manufacturing, and trading.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="section leadership-section" id="leadership">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">KEY PERSONNEL</span>
+                <h2 class="section-title">Leadership & Governance</h2>
+            </div>
+
+            <div class="glass-card leadership-card">
+                <div class="leader-image-col">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="Nsengiyumva Theoneste - CEO ET Perficient Ltd" class="leader-img">
+                    <div class="leader-credentials-badge">
+                        <span class="badge-title">CPA(K), CPA ®</span>
+                        <span class="badge-sub">ICPAR Registered Member</span>
+                    </div>
+                </div>
+
+                <div class="leader-info-col">
+                    <h3 class="leader-name">NSENGIYUMVA Theoneste</h3>
+                    <span class="leader-role">CEO, Founder & Managing Director</span>
+                    
+                    <div class="leader-qualifications">
+                        <span><i class="fa-solid fa-graduation-cap text-gold"></i> MBA in Finance (University of Kigali)</span>
+                        <span><i class="fa-solid fa-certificate text-blue"></i> Certified Public Accountant (CPA-K / ICPAR)</span>
+                    </div>
+
+                    <p class="leader-bio">
+                        Nsengiyumva Theoneste is an accomplished Certified Public Accountant with extensive expertise in accounting, auditing, and corporate tax advisory in East Africa. 
+                    </p>
+                    <p class="leader-bio">
+                        Since founding <strong>ET Perficient Ltd</strong>, Theoneste has managed bookkeeping, tax compliance, statutory audits, and financial strategy for a diverse portfolio of private corporations, SMEs, and non-governmental organizations (NGOs) receiving public funding.
+                    </p>
+                    <p class="leader-bio">
+                        He is fully conversant with Rwanda taxation legislation (RRA), International Accounting Standards (IAS/IFRS), and International Standards on Auditing (ISA). Theoneste collaborates closely with the Rwanda Revenue Authority (RRA) and ICPAR on technical accounting standards to enhance financial practices across Rwanda.
+                    </p>
+
+                    <div class="leader-contact-bar">
+                        <a href="tel:+250781932284" class="contact-pill"><i class="fa-solid fa-phone"></i> +250 781 932 284</a>
+                        <a href="mailto:nsengiyumvatheo2020@gmail.com" class="contact-pill"><i class="fa-solid fa-envelope"></i> nsengiyumvatheo2020@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Consultation Modal -->
+    <section class="section contact-section bg-surface" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info-col">
+                    <span class="section-tag">GET IN TOUCH</span>
+                    <h2 class="section-title">Let's Discuss Your Business Growth</h2>
+                    <p class="section-description">
+                        Have questions about our tax advisory, audit services, or bookkeeping retainer plans? Visit our Kigali head office or reach out directly.
+                    </p>
+
+                    <div class="info-items-list">
+                        <div class="info-item">
+                            <div class="info-icon bg-gold"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h4>Head Office</h4>
+                                <p>Kigali, Rwanda</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon bg-blue"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h4>Direct Phone / WhatsApp</h4>
+                                <p><a href="tel:+250781932284">+250 781 932 284</a></p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon bg-emerald"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h4>Official Email Addresses</h4>
+                                <p><a href="mailto:etperfecto2020@gmail.com">etperfecto2020@gmail.com</a></p>
+                                <p><a href="mailto:nsengiyumvatheo2020@gmail.com">nsengiyumvatheo2020@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="office-hours-box glass-card">
+                        <h4><i class="fa-solid fa-clock text-gold"></i> Office Working Hours</h4>
+                        <p>Monday – Friday: 8:00 AM – 5:30 PM (CAT)</p>
+                        <p>Saturday: 9:00 AM – 1:00 PM</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-col glass-card">
+                    <h3><i class="fa-solid fa-paper-plane text-gold"></i> Send Us a Message / Request Quote</h3>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formName">Full Name *</label>
+                                <input type="text" id="formName" class="form-control" required placeholder="e.g. Jean Paul Habimana">
+                            </div>
+                            <div class="form-group">
+                                <label for="formCompany">Company Name</label>
+                                <input type="text" id="formCompany" class="form-control" placeholder="e.g. Rwanda Tech Solutions Ltd">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="formEmail">Email Address *</label>
+                                <input type="email" id="formEmail" class="form-control" required placeholder="name@company.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="formPhone">Phone Number *</label>
+                                <input type="tel" id="formPhone" class="form-control" required placeholder="+250 78X XXX XXX">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formService">Primary Service Required</label>
+                            <select id="formService" class="form-control">
+                                <option value="accounting">Accounting & Bookkeeping Services</option>
+                                <option value="taxation">Tax Compliance & RRA Advisory</option>
+                                <option value="audit">Audit & Assurance Services</option>
+                                <option value="payroll">Payroll Management</option>
+                                <option value="it">IT & Accounting Software Setup</option>
+                                <option value="risk">Risk & Strategic Advisory</option>
+                                <option value="other">Other Business Services</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formOption">Preferred Outsourcing Model</label>
+                            <select id="formOption" class="form-control">
+                                <option value="remote">Full Outsourcing at ET Perficient Offices</option>
+                                <option value="onsite">On-Site Dedicated Officer at Premises</option>
+                                <option value="consultation">General Strategic Consultation</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="formMessage">Message / Service Specifics</label>
+                            <textarea id="formMessage" class="form-control" rows="4" placeholder="Briefly describe your requirements or inquiry..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Modal -->
+    <div class="modal-backdrop" id="quoteModal">
+        <div class="modal-card glass-card">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-signature text-gold"></i> Request a Customized Consultation</h3>
+                <p>Provide your details below to receive a swift proposal from our ICPAR accountants.</p>
+            </div>
+            <form id="modalForm" class="modal-form">
+                <div class="form-group">
+                    <label for="modalName">Full Name</label>
+                    <input type="text" id="modalName" class="form-control" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="modalPhone">Phone / WhatsApp</label>
+                    <input type="tel" id="modalPhone" class="form-control" required placeholder="+250 ...">
+                </div>
+                <div class="form-group">
+                    <label for="modalEmail">Email</label>
+                    <input type="email" id="modalEmail" class="form-control" required placeholder="you@company.rw">
+                </div>
+                <div class="form-group">
+                    <label for="modalDetails">Service Description</label>
+                    <textarea id="modalDetails" class="form-control" rows="3" placeholder="Tell us about your business scope and requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-check"></i> Send Inquiry Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast Notification -->
+    <div class="toast" id="toastNotification">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <div class="toast-message" id="toastMessage">Thank you! Your request has been sent successfully.</div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="brand-logo">
+                    <span class="logo-et">ET</span>
+                    <span class="logo-perficient">PERficient</span>
+                    <span class="logo-badge">LTD</span>
+                </a>
+                <p class="footer-text">
+                    Professional consultancy firm in Kigali, Rwanda specializing in Accounting, Tax, Audit, Bookkeeping, Payroll, and IT Solutions. ICPAR Registered.
+                </p>
+                <div class="footer-socials">
+                    <a href="mailto:etperfecto2020@gmail.com" title="Email Us"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="tel:+250781932284" title="Call Us"><i class="fa-solid fa-phone"></i></a>
+                    <a href="https://wa.me/250781932284" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Core Expertise</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Financial Statements & Reporting</a></li>
+                    <li><a href="#services">Tax Compliance & RRA Filings</a></li>
+                    <li><a href="#services">Statutory & Project Audits</a></li>
+                    <li><a href="#services">Payroll & RSSB Processing</a></li>
+                    <li><a href="#services">IT & Digital Transformation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">Who We Are</a></li>
+                    <li><a href="#calculator">Outsourcing ROI Calculator</a></li>
+                    <li><a href="#systems">Supported Systems</a></li>
+                    <li><a href="#leadership">Key Personnel & Bio</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-col">
+                <h4>Kigali Head Office</h4>
+                <p><i class="fa-solid fa-location-dot text-gold"></i> Kigali, Rwanda</p>
+                <p><i class="fa-solid fa-phone text-gold"></i> +250 781 932 284</p>
+                <p><i class="fa-solid fa-envelope text-gold"></i> etperfecto2020@gmail.com</p>
+                <p><i class="fa-solid fa-user-tie text-gold"></i> Nsengiyumva Theoneste (CEO)</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <p>&copy; 2026 ET Perficient Ltd. All Rights Reserved. Designed for Excellence.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a> &bull;
+                    <a href="#">Terms of Service</a> &bull;
+                    <a href="#">ICPAR Member Practice</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>

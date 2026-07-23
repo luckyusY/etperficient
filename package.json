@@ -1,0 +1,27 @@
+{
+  "name": "etperficient-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official Website for ET Perficient Ltd - Accounting, Tax, Audit & Advisory Services in Kigali, Rwanda",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.12"
+  },
+  "keywords": [
+    "accounting",
+    "rwanda",
+    "kigali",
+    "tax-compliance",
+    "audit-firm",
+    "icpar",
+    "etperficient",
+    "verce-ready"
+  ],
+  "author": "ET Perficient Ltd",
+  "license": "MIT"
+}
