@@ -20,26 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------------------------
-    // 2. Radial Gloss Light Effect on Cards
+    // 2. Cards intentionally use restrained, static surfaces in the redesign.
     // ----------------------------------------------------------------------
-    const glassCards = document.querySelectorAll('.glass-card');
-    glassCards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-    });
-
     // ----------------------------------------------------------------------
     // 3. Theme Toggle (Dark / Light Mode)
     // ----------------------------------------------------------------------
     const themeToggleBtn = document.getElementById('themeToggle');
     const htmlEl = document.documentElement;
 
-    const savedTheme = localStorage.getItem('et_theme') || 'dark';
+    const savedTheme = localStorage.getItem('et_theme') || 'light';
     htmlEl.setAttribute('data-theme', savedTheme);
     if (themeToggleBtn) updateThemeIcon(savedTheme);
 
@@ -60,9 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (theme === 'dark') {
             icon.className = 'fa-solid fa-sun';
             themeToggleBtn.title = 'Switch to Light Mode';
+            themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
         } else {
             icon.className = 'fa-solid fa-moon';
             themeToggleBtn.title = 'Switch to Dark Mode';
+            themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
         }
     }
 
@@ -76,7 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function toggleMobileMenu() {
         if (!navMenu) return;
         const isActive = navMenu.classList.toggle('active');
-        if (navBackdrop) navBackdrop.style.display = isActive ? 'block' : 'none';
+        document.body.classList.toggle('menu-open', isActive);
+        if (navBackdrop) navBackdrop.classList.toggle('active', isActive);
+        if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', String(isActive));
         
         if (mobileToggleBtn) {
             const icon = mobileToggleBtn.querySelector('i');
@@ -87,7 +80,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function closeMobileMenu() {
         if (!navMenu) return;
         navMenu.classList.remove('active');
-        if (navBackdrop) navBackdrop.style.display = 'none';
+        document.body.classList.remove('menu-open');
+        if (navBackdrop) navBackdrop.classList.remove('active');
+        if (mobileToggleBtn) mobileToggleBtn.setAttribute('aria-expanded', 'false');
         if (mobileToggleBtn) {
             const icon = mobileToggleBtn.querySelector('i');
             if (icon) icon.className = 'fa-solid fa-bars';
@@ -95,6 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (mobileToggleBtn) mobileToggleBtn.addEventListener('click', toggleMobileMenu);
+    if (mobileToggleBtn) {
+        mobileToggleBtn.setAttribute('aria-controls', 'navMenu');
+        mobileToggleBtn.setAttribute('aria-expanded', 'false');
+    }
     if (navBackdrop) navBackdrop.addEventListener('click', closeMobileMenu);
 
     // Active nav link highlight for multi-page
@@ -134,6 +133,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.display = 'none';
             }
         });
+
+        const visibleCount = Array.from(serviceCards).filter(card => card.style.display !== 'none').length;
+        let emptyState = document.getElementById('serviceEmptyState');
+        if (!emptyState && serviceCards.length) {
+            emptyState = document.createElement('p');
+            emptyState.id = 'serviceEmptyState';
+            emptyState.className = 'service-empty-state';
+            emptyState.textContent = 'No services match your search. Try a broader term or select All Services.';
+            serviceCards[0].parentElement.appendChild(emptyState);
+        }
+        if (emptyState) emptyState.hidden = visibleCount > 0;
     }
 
     if (tabBtns.length > 0) {
@@ -172,8 +182,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (staffCountInput && avgSalaryInput) {
         function calculateROI() {
-            const staffCount = parseInt(staffCountInput.value) || 1;
-            const avgMonthlySalary = parseFloat(avgSalaryInput.value) || 450000;
+            const staffCount = Math.max(1, parseInt(staffCountInput.value) || 1);
+            const avgMonthlySalary = Math.max(0, parseFloat(avgSalaryInput.value) || 0);
 
             if (staffValSpan) staffValSpan.textContent = staffCount;
 
@@ -197,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (netSavingsEl) netSavingsEl.textContent = formatNumber(netAnnualSavings) + ' RWF';
             }
 
-            if (savingsBarEl) savingsBarEl.style.width = `${Math.min(savingsPercentage, 100)}%`;
+            if (savingsBarEl) savingsBarEl.style.width = `${Math.max(0, Math.min(savingsPercentage, 100))}%`;
             if (savingsPctEl) savingsPctEl.textContent = `Save up to ~${savingsPercentage}% annually with ET Perficient`;
         }
 
@@ -247,12 +257,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const calcQuoteBtn = document.getElementById('calcQuoteBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
+    let lastFocusedElement = null;
+
     function openModal() {
-        if (quoteModal) quoteModal.classList.add('active');
+        if (!quoteModal) return;
+        lastFocusedElement = document.activeElement;
+        quoteModal.classList.add('active');
+        quoteModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        const firstField = quoteModal.querySelector('input, textarea, button');
+        if (firstField) firstField.focus();
     }
 
     function closeModal() {
-        if (quoteModal) quoteModal.classList.remove('active');
+        if (!quoteModal) return;
+        quoteModal.classList.remove('active');
+        quoteModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        if (lastFocusedElement) lastFocusedElement.focus();
     }
 
     if (openQuoteModalBtn) openQuoteModalBtn.addEventListener('click', openModal);
@@ -260,12 +282,37 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroQuoteBtn) heroQuoteBtn.addEventListener('click', openModal);
     if (calcQuoteBtn) calcQuoteBtn.addEventListener('click', openModal);
     if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (closeModalBtn) closeModalBtn.setAttribute('aria-label', 'Close consultation dialog');
 
     if (quoteModal) {
         quoteModal.addEventListener('click', (e) => {
             if (e.target === quoteModal) closeModal();
         });
+        quoteModal.setAttribute('role', 'dialog');
+        quoteModal.setAttribute('aria-modal', 'true');
+        quoteModal.setAttribute('aria-hidden', 'true');
     }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            if (quoteModal && quoteModal.classList.contains('active')) closeModal();
+            closeMobileMenu();
+        }
+        if (event.key === 'Tab' && quoteModal && quoteModal.classList.contains('active')) {
+            const focusable = Array.from(quoteModal.querySelectorAll('button, input, textarea, select, a[href]'))
+                .filter(element => !element.disabled && element.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
 
     // ----------------------------------------------------------------------
     // 9. Toast Notifications & Form Handler

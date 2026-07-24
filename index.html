@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,13 +37,13 @@
             </nav>
 
             <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Theme" aria-label="Toggle color theme">
                     <i class="fa-solid fa-moon"></i>
                 </button>
                 <button class="btn btn-primary nav-cta" id="openQuoteModalBtn">
                     <i class="fa-solid fa-paper-plane"></i> Get Free Quote
                 </button>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Mobile Menu">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Mobile Menu" aria-controls="navMenu" aria-expanded="false">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
@@ -189,6 +189,28 @@
                         <p class="cost-sub">Based on 2 in-house accountants vs. ET Perficient retainer</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-surface home-proof-section">
+        <div class="container proof-grid">
+            <div>
+                <span class="section-tag">TRUSTED EXPERTISE</span>
+                <h2 class="section-title">Financial clarity backed by accountable leadership</h2>
+                <p class="section-description">Work directly with an ICPAR-registered practice led by Nsengiyumva Theoneste, CPA, MBA. We combine local regulatory knowledge with international accounting and assurance standards.</p>
+                <div class="proof-points">
+                    <div><i class="fa-solid fa-certificate"></i><span>ICPAR registered practice</span></div>
+                    <div><i class="fa-solid fa-landmark"></i><span>RRA tax compliance expertise</span></div>
+                    <div><i class="fa-solid fa-scale-balanced"></i><span>IAS, IFRS and ISA aligned</span></div>
+                </div>
+            </div>
+            <div class="consultation-panel">
+                <span class="section-tag">READY TO TALK?</span>
+                <h3>Build a stronger financial function without adding overhead.</h3>
+                <p>Tell us what your business needs. Our Kigali team will respond within 24 hours.</p>
+                <button class="btn btn-primary btn-lg" id="heroQuoteBtn"><i class="fa-solid fa-paper-plane"></i> Request a Free Consultation</button>
+                <a href="tel:+250781932284" class="consultation-phone"><i class="fa-solid fa-phone"></i> +250 781 932 284</a>
             </div>
         </div>
     </section>
