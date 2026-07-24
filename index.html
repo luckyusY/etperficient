@@ -130,68 +130,198 @@
         </div>
     </div>
 
-    <!-- Overview & Expertise Cards -->
-    <section class="section bg-surface">
+    <!-- Expandable Services -->
+    <section class="section home-services-section" id="homeServices">
         <div class="container">
-            <div class="section-header text-center">
-                <span class="section-tag">WHAT WE DO</span>
-                <h2 class="section-title">Practical financial support for growing businesses</h2>
+            <div class="home-section-intro">
+                <div>
+                    <span class="section-tag">SERVICES</span>
+                    <h2 class="section-title">One trusted team for your financial operations</h2>
+                </div>
                 <p class="section-description">
-                    Choose focused support for a specific requirement or outsource a complete finance function to our Kigali team.
+                    Start with one service or combine several into an outsourced finance function. Open each service to see how we can support your business.
                 </p>
             </div>
 
-            <div class="about-grid">
-                <div class="glass-card mission-card">
-                    <div class="card-icon-box bg-gold"><i class="fa-solid fa-book-bookmark"></i></div>
-                    <h3>Accounting & Outsourced Finance</h3>
-                    <p>Reliable reporting, bookkeeping, payroll, reconciliations, receivables, payables, inventory, and fixed-asset records.</p>
-                    <a href="services.html" class="text-gold font-bold">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+            <div class="home-services-grid">
+                <article class="home-service-card featured">
+                    <div class="pro-icon"><i class="fa-solid fa-chart-column"></i><span><i class="fa-solid fa-check"></i></span></div>
+                    <div class="service-card-copy">
+                        <span class="service-number">01</span>
+                        <h3>Accounting & Outsourced Finance</h3>
+                        <p>Keep your records current and turn financial activity into reports you can use.</p>
+                        <div class="home-service-details" id="homeServiceAccounting">
+                            <ul>
+                                <li>Bookkeeping, ledgers and reconciliations</li>
+                                <li>Financial statements and management reports</li>
+                                <li>Payroll, receivables, payables and inventory</li>
+                                <li>Full-office outsourcing or on-site support</li>
+                            </ul>
+                            <a href="services.html" class="service-deep-link">See accounting services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <button class="service-more-btn" data-service-toggle aria-expanded="true" aria-controls="homeServiceAccounting">Show less <i class="fa-solid fa-minus"></i></button>
+                    </div>
+                </article>
 
-                <div class="glass-card mission-card highlight-border">
-                    <div class="card-icon-box bg-blue"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-                    <h3>Taxation & RRA Compliance</h3>
-                    <p>Clear support for corporate and personal income tax, PAYE, withholding taxes, VAT, filing, and RRA reviews.</p>
-                    <a href="services.html" class="text-gold font-bold">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <article class="home-service-card">
+                    <div class="pro-icon"><i class="fa-solid fa-file-circle-check"></i><span><i class="fa-solid fa-landmark"></i></span></div>
+                    <div class="service-card-copy">
+                        <span class="service-number">02</span>
+                        <h3>Taxation & RRA Compliance</h3>
+                        <p>Meet filing obligations with organized records, accurate calculations and clear guidance.</p>
+                        <div class="home-service-details" id="homeServiceTax" hidden>
+                            <ul>
+                                <li>Corporate and personal income tax</li>
+                                <li>PAYE, withholding taxes, VAT and RSSB support</li>
+                                <li>Tax planning and filing assistance</li>
+                                <li>RRA review and audit representation</li>
+                            </ul>
+                            <a href="services.html" class="service-deep-link">See taxation services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <button class="service-more-btn" data-service-toggle aria-expanded="false" aria-controls="homeServiceTax">View details <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </article>
 
-                <div class="glass-card mission-card">
-                    <div class="card-icon-box bg-emerald"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                    <h3>Audit & Assurance</h3>
-                    <p>Coordination of statutory, financial, project, special, forensic, and risk audits with clear reporting and follow-through.</p>
-                    <a href="services.html" class="text-gold font-bold">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <article class="home-service-card">
+                    <div class="pro-icon"><i class="fa-solid fa-magnifying-glass-chart"></i><span><i class="fa-solid fa-shield-halved"></i></span></div>
+                    <div class="service-card-copy">
+                        <span class="service-number">03</span>
+                        <h3>Audit & Assurance</h3>
+                        <p>Prepare confidently for independent review and strengthen accountability to stakeholders.</p>
+                        <div class="home-service-details" id="homeServiceAudit" hidden>
+                            <ul>
+                                <li>Statutory and financial-statement audits</li>
+                                <li>Project, donor-funded and special audits</li>
+                                <li>Forensic and value-for-money reviews</li>
+                                <li>Agreed-upon procedures and audit readiness</li>
+                            </ul>
+                            <a href="services.html" class="service-deep-link">See audit services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <button class="service-more-btn" data-service-toggle aria-expanded="false" aria-controls="homeServiceAudit">View details <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </article>
 
-                <div class="glass-card mission-card">
-                    <div class="card-icon-box bg-blue"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3>Business Advisory</h3>
-                    <p>Business setup, financial planning, risk advice, cash-flow forecasting, systems implementation, and strategic support.</p>
-                    <a href="services.html" class="text-gold font-bold">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <article class="home-service-card">
+                    <div class="pro-icon"><i class="fa-solid fa-compass-drafting"></i><span><i class="fa-solid fa-arrow-trend-up"></i></span></div>
+                    <div class="service-card-copy">
+                        <span class="service-number">04</span>
+                        <h3>Business Advisory</h3>
+                        <p>Make important decisions with stronger forecasts, practical risk insight and better systems.</p>
+                        <div class="home-service-details" id="homeServiceAdvisory" hidden>
+                            <ul>
+                                <li>Business setup and regulatory compliance</li>
+                                <li>Cash-flow forecasts and business plans</li>
+                                <li>Operational, financial and cyber risk advice</li>
+                                <li>ERP setup and digital finance support</li>
+                            </ul>
+                            <a href="services.html" class="service-deep-link">See advisory services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <button class="service-more-btn" data-service-toggle aria-expanded="false" aria-controls="homeServiceAdvisory">View details <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </article>
 
-                <div class="glass-card mission-card">
-                    <div class="card-icon-box bg-gold"><i class="fa-solid fa-briefcase"></i></div>
-                    <h3>Business Support Services</h3>
-                    <p>Contracts, records and archiving, financial training, financing projections, annual returns, and administrative support.</p>
-                    <a href="services.html" class="text-gold font-bold">Learn More <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
+                <article class="home-service-card">
+                    <div class="pro-icon"><i class="fa-solid fa-briefcase"></i><span><i class="fa-solid fa-folder-tree"></i></span></div>
+                    <div class="service-card-copy">
+                        <span class="service-number">05</span>
+                        <h3>Business Support Services</h3>
+                        <p>Improve the administrative foundations that keep your organization organized and ready.</p>
+                        <div class="home-service-details" id="homeServiceSupport" hidden>
+                            <ul>
+                                <li>Contracts and records management</li>
+                                <li>Archiving and basic financial training</li>
+                                <li>Financing projections and annual returns</li>
+                                <li>Deregistration and administrative support</li>
+                            </ul>
+                            <a href="services.html" class="service-deep-link">See support services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <button class="service-more-btn" data-service-toggle aria-expanded="false" aria-controls="homeServiceSupport">View details <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </article>
             </div>
 
-            <div class="text-center" style="margin-top: 30px;">
-                <a href="services.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-grid"></i> View All Services</a>
+            <div class="services-footer-link">
+                <p>Not sure where to start? Tell us what is slowing your business down.</p>
+                <a href="services.html" class="btn btn-outline"><i class="fa-solid fa-grid-2"></i> View the Complete Service Guide</a>
             </div>
         </div>
     </section>
 
-    <!-- Quick Outsourcing ROI Banner -->
-    <section class="section">
+    <!-- Parallax Credibility Band -->
+    <section class="parallax-band" aria-label="Professional financial support">
+        <div class="parallax-overlay"></div>
+        <div class="container parallax-content">
+            <span class="section-tag">A CLEARER WAY TO WORK</span>
+            <h2>Your finance function should give you answers—not more uncertainty.</h2>
+            <p>We bring reliable processes, local regulatory knowledge and responsive professional support together in one accountable relationship.</p>
+            <div class="parallax-points">
+                <span><i class="fa-solid fa-circle-check"></i> Accurate records</span>
+                <span><i class="fa-solid fa-circle-check"></i> Timely compliance</span>
+                <span><i class="fa-solid fa-circle-check"></i> Decision-ready reporting</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Outsourcing & Delivery Models -->
+    <section class="section outsourcing-section">
         <div class="container">
-            <div class="glass-card result-card" style="padding: 40px;">
+            <div class="outsourcing-grid">
+                <div class="outsourcing-copy">
+                    <span class="section-tag">WHY OUTSOURCE?</span>
+                    <h2 class="section-title">Add financial capability without building a larger department</h2>
+                    <p class="section-description">Access the right mix of accounting, tax and advisory support while reducing the time and overhead required to recruit, train and supervise a full in-house team.</p>
+                    <div class="benefit-list">
+                        <div><i class="fa-solid fa-user-tie"></i><span><strong>Professional oversight</strong>Structured review and accountable delivery.</span></div>
+                        <div><i class="fa-solid fa-arrows-rotate"></i><span><strong>Flexible capacity</strong>Support that adapts as your requirements change.</span></div>
+                        <div><i class="fa-solid fa-gauge-high"></i><span><strong>Faster visibility</strong>Current records and reports for timely decisions.</span></div>
+                    </div>
+                    <a href="calculator.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-calculator"></i> Compare Estimated Costs</a>
+                </div>
+                <div class="delivery-models">
+                    <article>
+                        <span class="model-label">OPTION 01</span>
+                        <div class="model-icon"><i class="fa-solid fa-building"></i></div>
+                        <h3>Service From Our Offices</h3>
+                        <p>Send us the agreed records and our Kigali team manages the work, review and reporting from ET Perficient’s offices.</p>
+                    </article>
+                    <article>
+                        <span class="model-label">OPTION 02</span>
+                        <div class="model-icon"><i class="fa-solid fa-user-check"></i></div>
+                        <h3>Officer at Your Premises</h3>
+                        <p>A qualified officer supports daily operations on-site, backed by ET Perficient’s professional supervision.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Engagement Process -->
+    <section class="section bg-surface home-process-section">
+        <div class="container">
+            <div class="home-section-intro">
+                <div>
+                    <span class="section-tag">HOW IT WORKS</span>
+                    <h2 class="section-title">A straightforward path to better financial control</h2>
+                </div>
+                <p class="section-description">We define the scope before work begins, agree how information will move, and give you a clear point of contact.</p>
+            </div>
+            <div class="process-grid">
+                <article><span>01</span><div class="process-icon"><i class="fa-solid fa-comments"></i></div><h3>Understand</h3><p>We discuss your current processes, deadlines and priorities.</p></article>
+                <article><span>02</span><div class="process-icon"><i class="fa-solid fa-list-check"></i></div><h3>Define</h3><p>We agree the service scope, responsibilities and delivery schedule.</p></article>
+                <article><span>03</span><div class="process-icon"><i class="fa-solid fa-gears"></i></div><h3>Implement</h3><p>We organize records, workflows, controls and communication.</p></article>
+                <article><span>04</span><div class="process-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Improve</h3><p>We report clearly and refine support as the business changes.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Calculator Preview -->
+    <section class="section calculator-preview-section">
+        <div class="container">
+            <div class="glass-card result-card calculator-preview-card">
                 <div class="calculator-grid" style="align-items: center; margin-bottom: 0;">
                     <div>
-                        <span class="section-tag">WHY OUTSOURCE?</span>
-                        <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Compare the cost of hiring with outsourcing</h2>
+                        <span class="section-tag">PLANNING TOOL</span>
+                        <h2>Compare the cost of hiring with outsourcing</h2>
                         <p style="color: var(--text-muted); margin-bottom: 24px;">
                             Explore an illustrative estimate covering salary, statutory overheads, recruitment, training, and employee benefits. Actual savings depend on your staffing and service requirements.
                         </p>

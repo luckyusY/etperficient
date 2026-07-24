@@ -162,7 +162,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ----------------------------------------------------------------------
-    // 6. Outsourcing ROI Calculator with RWF / USD Currency Switcher
+    // 6. Expandable Homepage Service Cards
+    // ----------------------------------------------------------------------
+    document.querySelectorAll('[data-service-toggle]').forEach(button => {
+        button.addEventListener('click', () => {
+            const detailId = button.getAttribute('aria-controls');
+            const details = detailId ? document.getElementById(detailId) : null;
+            if (!details) return;
+
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', String(!isExpanded));
+            details.hidden = isExpanded;
+            button.innerHTML = isExpanded
+                ? 'View details <i class="fa-solid fa-plus"></i>'
+                : 'Show less <i class="fa-solid fa-minus"></i>';
+        });
+    });
+
+    // ----------------------------------------------------------------------
+    // 7. Outsourcing ROI Calculator with RWF / USD Currency Switcher
     // ----------------------------------------------------------------------
     const staffCountInput = document.getElementById('staffCount');
     const staffValSpan = document.getElementById('staffVal');
