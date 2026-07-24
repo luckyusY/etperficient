@@ -857,6 +857,13 @@ button, input, select, textarea {
     text-align: center;
 }
 
+.calculator-disclaimer {
+    margin: 18px 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
 .savings-label {
     display: block;
     font-size: 0.9rem;
@@ -2656,5 +2663,274 @@ body.modal-open {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   REFERENCE-LED BRAND REFINEMENT
+   Blue and yellow system derived from ET Perficient brand artwork.
+   ========================================================================== */
+
+:root {
+    --bg-main: #ffffff;
+    --bg-surface: #f2f8fb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --border-color: #d5e5ed;
+    --border-highlight: #ffc400;
+    --text-main: #102a43;
+    --text-muted: #526b7d;
+    --primary-gold: #d9a700;
+    --primary-yellow: #ffc400;
+    --gold-glow: rgba(255, 196, 0, 0.18);
+    --accent-blue: #138fbe;
+    --blue-glow: rgba(19, 143, 190, 0.16);
+    --accent-emerald: #168366;
+    --accent-rose: #b13c4d;
+    --accent-purple: #138fbe;
+    --accent-cyan: #138fbe;
+    --navy-900: #0b2238;
+    --navy-800: #102a43;
+    --navy-700: #126f96;
+    --surface-warm: #fff9df;
+}
+
+[data-theme="dark"] {
+    --bg-main: #081b2a;
+    --bg-surface: #0c2638;
+    --bg-card: #102f44;
+    --bg-card-hover: #143b53;
+    --border-color: #285064;
+    --border-highlight: #ffc400;
+    --text-main: #f5fbfd;
+    --text-muted: #bdd0da;
+    --navy-900: #061722;
+    --navy-800: #0a2334;
+    --navy-700: #29a7d3;
+    --surface-warm: #17384a;
+}
+
+.section-tag {
+    padding: 5px 9px;
+    color: #102a43;
+    background: var(--primary-yellow);
+    border-radius: 4px;
+    line-height: 1;
+}
+
+.text-gold,
+.text-blue,
+.text-purple,
+.text-cyan {
+    color: var(--accent-blue);
+}
+
+.bg-gold,
+.bg-blue,
+.bg-purple,
+.bg-cyan,
+.bg-rose,
+.bg-emerald {
+    color: #ffffff;
+    background: var(--accent-blue);
+}
+
+.bg-gold {
+    color: #102a43;
+    background: var(--primary-yellow);
+}
+
+.navbar {
+    border-bottom: 3px solid var(--primary-yellow);
+}
+
+.logo-perficient,
+.text-gradient-gold {
+    color: var(--primary-yellow);
+}
+
+.logo-badge {
+    background: var(--accent-blue);
+}
+
+.nav-link.active::after {
+    background: var(--primary-yellow);
+}
+
+.btn-primary {
+    color: #102a43;
+    background: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+}
+
+.btn-primary:hover {
+    color: #102a43;
+    background: #ffd239;
+    border-color: #ffd239;
+    box-shadow: 0 10px 24px rgba(217, 167, 0, 0.2);
+}
+
+.btn-outline {
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.btn-outline:hover {
+    color: #ffffff;
+    background: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.hero-section {
+    background:
+        linear-gradient(90deg, var(--bg-main) 0%, var(--bg-main) 58%, transparent 82%),
+        linear-gradient(180deg, var(--bg-surface), var(--bg-main));
+}
+
+.hero-title {
+    font-size: clamp(3rem, 5.4vw, 4.85rem);
+}
+
+.icpar-badge {
+    color: var(--navy-800);
+    background: var(--bg-surface);
+    border-color: #b9dbe8;
+}
+
+.hero-image-wrapper {
+    box-shadow: 22px 24px 0 rgba(19, 143, 190, 0.12);
+}
+
+.hero-floating-card {
+    border-top: 4px solid var(--primary-yellow);
+}
+
+.trust-marquee-wrapper,
+.result-card,
+.consultation-panel,
+.leader-contact-bar {
+    background: linear-gradient(135deg, var(--accent-blue), #147fa6);
+}
+
+.trust-item {
+    color: #ffffff;
+}
+
+.trust-item i,
+.proof-points i {
+    color: var(--primary-yellow);
+}
+
+.about-grid {
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+}
+
+.mission-card,
+.service-card,
+.system-card {
+    border-top: 4px solid var(--accent-blue);
+}
+
+.mission-card:nth-child(even),
+.service-card:nth-child(even),
+.system-card:nth-child(even) {
+    border-top-color: var(--primary-yellow);
+}
+
+.highlight-border {
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.page-header-banner {
+    color: #ffffff;
+    background:
+        linear-gradient(110deg, rgba(16, 42, 67, 0.12), transparent 55%),
+        linear-gradient(135deg, var(--accent-blue), #147fa6);
+    border-bottom: 7px solid var(--primary-yellow);
+}
+
+.page-header-banner .page-title,
+.page-header-banner .page-breadcrumb {
+    color: #ffffff;
+}
+
+.page-header-banner .page-breadcrumb a {
+    color: var(--primary-yellow);
+}
+
+.page-header-banner::after {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.tab-btn:hover,
+.tab-btn.active,
+.currency-btn.active {
+    color: #102a43;
+    background: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+}
+
+.service-icon,
+.system-icon-box,
+.card-icon-box,
+.value-icon,
+.info-icon {
+    color: #ffffff;
+    background: var(--accent-blue);
+}
+
+.service-card:hover {
+    border-top-color: var(--primary-yellow);
+}
+
+.service-list i {
+    color: var(--accent-blue);
+}
+
+.additional-services-box {
+    background: var(--bg-surface);
+    border: 0;
+    border-left: 6px solid var(--primary-yellow);
+}
+
+.add-services-chips span {
+    color: var(--navy-800);
+    background: #ffffff;
+    border-color: #b9dbe8;
+}
+
+[data-theme="dark"] .add-services-chips span {
+    color: var(--text-main);
+    background: var(--bg-card);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--accent-blue), var(--primary-yellow));
+}
+
+.savings-highlight {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.consultation-panel .btn {
+    color: #102a43;
+    background: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+}
+
+.footer {
+    border-top: 7px solid var(--primary-yellow);
+}
+
+.footer .logo-perficient,
+.footer-links a:hover {
+    color: var(--primary-yellow);
+}
+
+@media (max-width: 900px) {
+    .nav-link.active {
+        background: var(--bg-surface);
     }
 }

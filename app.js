@@ -208,7 +208,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (savingsBarEl) savingsBarEl.style.width = `${Math.max(0, Math.min(savingsPercentage, 100))}%`;
-            if (savingsPctEl) savingsPctEl.textContent = `Save up to ~${savingsPercentage}% annually with ET Perficient`;
+            if (savingsPctEl) savingsPctEl.textContent = `Estimated cost difference: ~${savingsPercentage}%`;
         }
 
         function formatNumber(amount) {
@@ -254,6 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const openQuoteModalBtn = document.getElementById('openQuoteModalBtn');
     const mobileQuoteBtn = document.getElementById('mobileQuoteBtn');
     const heroQuoteBtn = document.getElementById('heroQuoteBtn');
+    const proofQuoteBtn = document.getElementById('proofQuoteBtn');
     const calcQuoteBtn = document.getElementById('calcQuoteBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
@@ -280,6 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (openQuoteModalBtn) openQuoteModalBtn.addEventListener('click', openModal);
     if (mobileQuoteBtn) mobileQuoteBtn.addEventListener('click', openModal);
     if (heroQuoteBtn) heroQuoteBtn.addEventListener('click', openModal);
+    if (proofQuoteBtn) proofQuoteBtn.addEventListener('click', openModal);
     if (calcQuoteBtn) calcQuoteBtn.addEventListener('click', openModal);
     if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
     if (closeModalBtn) closeModalBtn.setAttribute('aria-label', 'Close consultation dialog');
