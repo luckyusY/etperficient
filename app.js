@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
     waBtn.className = 'whatsapp-float-btn';
     waBtn.href = 'https://wa.me/250781932284?text=Hello%20ET%20Perficient%20Ltd,%20I%20would%20like%20to%20inquire%20about%20your%20services.';
     waBtn.target = '_blank';
-    waBtn.title = 'Chat with ICPAR Accountants on WhatsApp';
+    waBtn.title = 'Chat with ET Perficient on WhatsApp';
     waBtn.innerHTML = '<i class="fa-brands fa-whatsapp"></i>';
     document.body.appendChild(waBtn);
 

@@ -6,7 +6,7 @@ Official website and digital service portal for **ET Perficient Ltd**, a premier
 
 ## 🌟 Key Features
 
-- **Executive Corporate Design**: Custom dark/light glassmorphic UI exuding financial authority and ICPAR accreditation.
+- **Executive Corporate Design**: Branded light/dark interface designed for a professional financial consultancy.
 - **Interactive Scope of Services Filter**: Filterable grid covering Accounting, RRA Taxation, Audit & Assurance, Payroll, IT Solutions, and Risk Advisory.
 - **Outsourcing ROI Savings Calculator**: Live financial model calculating annual cost savings over in-house hiring.
 - **ERP & Financial Systems Explorer**: Interactive showcase of software proficiency (Odoo, QuickBooks, Tally, Pastel, Busy, MS Excel).
@@ -68,4 +68,4 @@ vercel
 - **Managing Director**: Nsengiyumva Theoneste (CPA, MBA)
 - **Phone**: +250 781 932 284
 - **Email**: etperfecto2020@gmail.com | nsengiyumvatheo2020@gmail.com
-- **Accreditation**: ICPAR Registered Accountants Practice
+- **Professional Leadership**: CEO & Founder is an individual member of ICPAR
