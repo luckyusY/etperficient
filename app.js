@@ -370,6 +370,99 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`Thank you, ${name}! Your inquiry has been submitted to ET Perficient Ltd.`);
             modalForm.reset();
         });
+    // ----------------------------------------------------------------------
+    // 10. Scroll Reveal Animations (IntersectionObserver)
+    // ----------------------------------------------------------------------
+    const revealEls = document.querySelectorAll(
+        '.glass-card, .home-service-card, .process-grid article, .stat-card, ' +
+        '.delivery-models article, .system-card, .section-header, .parallax-content'
+    );
+
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach((el, i) => {
+            el.classList.add('reveal-on-scroll');
+            el.style.transitionDelay = `${(i % 4) * 60}ms`;
+            revealObserver.observe(el);
+        });
+    } else {
+        revealEls.forEach(el => el.classList.add('revealed'));
     }
 
+    // ----------------------------------------------------------------------
+    // 11. Real-Time Form Field Validation
+    // ----------------------------------------------------------------------
+    function initFormValidation(formEl) {
+        if (!formEl) return;
+        const fields = formEl.querySelectorAll('[required]');
+        
+        fields.forEach(field => {
+            field.addEventListener('blur', () => validateField(field));
+            field.addEventListener('input', () => {
+                if (field.classList.contains('invalid')) validateField(field);
+            });
+        });
+    }
+
+    function validateField(field) {
+        const isValid = field.checkValidity();
+        field.classList.toggle('valid', isValid);
+        field.classList.toggle('invalid', !isValid);
+        
+        let msg = field.parentElement.querySelector('.field-msg');
+        if (!msg) {
+            msg = document.createElement('span');
+            msg.className = 'field-msg';
+            field.parentElement.appendChild(msg);
+        }
+        msg.textContent = isValid ? '' : (field.validationMessage || 'This field is required');
+    }
+
+    document.querySelectorAll('form').forEach(initFormValidation);
+
+    // ----------------------------------------------------------------------
+    // 12. Animated Stat Number Counters
+    // ----------------------------------------------------------------------
+    function animateCounters() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        if (!('IntersectionObserver' in window)) return;
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const text = el.textContent.trim();
+                const num = parseFloat(text.replace(/[^0-9.]/g, ''));
+                const suffix = text.replace(/[0-9.]/g, '');
+                
+                if (isNaN(num)) return;
+                counterObserver.unobserve(el);
+                
+                let start = 0;
+                const duration = 1200;
+                const step = timestamp => {
+                    if (!start) start = timestamp;
+                    const progress = Math.min((timestamp - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = (Math.round(eased * num * 10) / 10) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+        }, { threshold: 0.5 });
+        
+        statNumbers.forEach(el => counterObserver.observe(el));
+    }
+
+    animateCounters();
+
 });
+
