@@ -370,6 +370,8 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`Thank you, ${name}! Your inquiry has been submitted to ET Perficient Ltd.`);
             modalForm.reset();
         });
+    }
+
     // ----------------------------------------------------------------------
     // 10. Scroll Reveal Animations (IntersectionObserver)
     // ----------------------------------------------------------------------
