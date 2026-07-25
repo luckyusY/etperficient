@@ -5,6 +5,25 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ----------------------------------------------------------------------
+    // Classic two-tier site header
+    // ----------------------------------------------------------------------
+    const navbarEl = document.getElementById('navbar');
+    if (navbarEl && !document.querySelector('.utility-bar')) {
+        const utilityBar = document.createElement('div');
+        utilityBar.className = 'utility-bar';
+        utilityBar.innerHTML = `
+            <div class="container utility-bar-inner">
+                <p><i class="fa-solid fa-location-dot"></i> Kigali, Rwanda</p>
+                <div>
+                    <a href="mailto:etperfecto2020@gmail.com"><i class="fa-solid fa-envelope"></i> etperfecto2020@gmail.com</a>
+                    <a href="tel:+250781932284"><i class="fa-solid fa-phone"></i> +250 781 932 284</a>
+                    <span>Mon–Fri · 8:00–17:30</span>
+                </div>
+            </div>`;
+        navbarEl.before(utilityBar);
+    }
+
+    // ----------------------------------------------------------------------
     // 1. Scroll Progress Bar Top Indicator
     // ----------------------------------------------------------------------
     const progressBar = document.createElement('div');
