@@ -5,6 +5,25 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ----------------------------------------------------------------------
+    // Classic two-tier site header
+    // ----------------------------------------------------------------------
+    const navbarEl = document.getElementById('navbar');
+    if (navbarEl && !document.querySelector('.utility-bar')) {
+        const utilityBar = document.createElement('div');
+        utilityBar.className = 'utility-bar';
+        utilityBar.innerHTML = `
+            <div class="container utility-bar-inner">
+                <p><i class="fa-solid fa-location-dot"></i> Kigali, Rwanda</p>
+                <div>
+                    <a href="mailto:etperfecto2020@gmail.com"><i class="fa-solid fa-envelope"></i> etperfecto2020@gmail.com</a>
+                    <a href="tel:+250781932284"><i class="fa-solid fa-phone"></i> +250 781 932 284</a>
+                    <span>Mon–Fri · 8:00–17:30</span>
+                </div>
+            </div>`;
+        navbarEl.before(utilityBar);
+    }
+
+    // ----------------------------------------------------------------------
     // 1. Scroll Progress Bar Top Indicator
     // ----------------------------------------------------------------------
     const progressBar = document.createElement('div');
@@ -15,13 +34,103 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', () => {
         const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const scrolled = (winScroll / height) * 100;
+        const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
         progressBar.style.width = scrolled + '%';
-    });
+    }, { passive: true });
 
     // ----------------------------------------------------------------------
-    // 2. Cards intentionally use restrained, static surfaces in the redesign.
+    // 2. Selective depth, light tracking, and layered hero movement
     // ----------------------------------------------------------------------
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const precisePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!reducedMotion && precisePointer) {
+        const tiltTargets = document.querySelectorAll(
+            '.home-service-card, .page-services .service-card, .page-systems .system-card, ' +
+            '.page-about .mission-card, .leadership-card, .engagement-card'
+        );
+
+        tiltTargets.forEach(card => {
+            card.classList.add('fx-tilt');
+
+            card.addEventListener('pointermove', event => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width;
+                const y = (event.clientY - rect.top) / rect.height;
+                const rotateY = (x - 0.5) * 7;
+                const rotateX = (0.5 - y) * 7;
+
+                card.style.setProperty('--fx-rx', `${rotateX.toFixed(2)}deg`);
+                card.style.setProperty('--fx-ry', `${rotateY.toFixed(2)}deg`);
+                card.style.setProperty('--fx-x', `${(x * 100).toFixed(1)}%`);
+                card.style.setProperty('--fx-y', `${(y * 100).toFixed(1)}%`);
+            });
+
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--fx-rx', '0deg');
+                card.style.setProperty('--fx-ry', '0deg');
+                card.style.setProperty('--fx-x', '50%');
+                card.style.setProperty('--fx-y', '50%');
+            });
+        });
+
+        document.querySelectorAll('.btn, .service-more-btn').forEach(control => {
+            control.classList.add('fx-control');
+            control.addEventListener('pointermove', event => {
+                const rect = control.getBoundingClientRect();
+                const x = event.clientX - rect.left - rect.width / 2;
+                const y = event.clientY - rect.top - rect.height / 2;
+                control.style.setProperty('--fx-btn-x', `${(x * 0.09).toFixed(2)}px`);
+                control.style.setProperty('--fx-btn-y', `${(y * 0.12).toFixed(2)}px`);
+            });
+            control.addEventListener('pointerleave', () => {
+                control.style.setProperty('--fx-btn-x', '0px');
+                control.style.setProperty('--fx-btn-y', '0px');
+            });
+        });
+
+        const heroMedia = document.querySelector('.hero-media');
+        if (heroMedia) {
+            heroMedia.classList.add('fx-hero-depth');
+            heroMedia.addEventListener('pointermove', event => {
+                const rect = heroMedia.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                heroMedia.style.setProperty('--hero-x', `${(x * 12).toFixed(2)}px`);
+                heroMedia.style.setProperty('--hero-y', `${(y * 10).toFixed(2)}px`);
+                heroMedia.style.setProperty('--hero-rx', `${(-y * 3).toFixed(2)}deg`);
+                heroMedia.style.setProperty('--hero-ry', `${(x * 4).toFixed(2)}deg`);
+            });
+            heroMedia.addEventListener('pointerleave', () => {
+                ['--hero-x', '--hero-y'].forEach(prop => heroMedia.style.setProperty(prop, '0px'));
+                ['--hero-rx', '--hero-ry'].forEach(prop => heroMedia.style.setProperty(prop, '0deg'));
+            });
+        }
+    }
+
+    const pageBanner = document.querySelector('.page-header-banner');
+    const parallaxBand = document.querySelector('.parallax-band');
+    if (!reducedMotion && (pageBanner || parallaxBand)) {
+        let scrollTicking = false;
+        const updateScrollDepth = () => {
+            const scrollY = window.scrollY;
+            if (pageBanner) pageBanner.style.setProperty('--banner-shift', `${Math.min(scrollY * 0.12, 70)}px`);
+            if (parallaxBand) {
+                const rect = parallaxBand.getBoundingClientRect();
+                const offset = Math.max(-80, Math.min(80, rect.top * -0.07));
+                parallaxBand.style.setProperty('--parallax-shift', `${offset}px`);
+            }
+            scrollTicking = false;
+        };
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                requestAnimationFrame(updateScrollDepth);
+                scrollTicking = true;
+            }
+        }, { passive: true });
+        updateScrollDepth();
+    }
+
     // ----------------------------------------------------------------------
     // 3. Theme Toggle (Dark / Light Mode)
     // ----------------------------------------------------------------------
