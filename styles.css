@@ -4396,3 +4396,241 @@ body.modal-open {
     }
 }
 
+/* ==========================================================================
+   SELECTIVE DEPTH & MOTION ENHANCEMENTS
+   ========================================================================== */
+
+@property --fx-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.fx-tilt.fx-tilt {
+    --fx-rx: 0deg;
+    --fx-ry: 0deg;
+    --fx-x: 50%;
+    --fx-y: 50%;
+    position: relative;
+    isolation: isolate;
+    transform: perspective(1100px) rotateX(var(--fx-rx)) rotateY(var(--fx-ry)) translateZ(0);
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+        transform 180ms cubic-bezier(.2, .8, .2, 1),
+        box-shadow 260ms ease,
+        border-color 260ms ease;
+}
+
+.fx-tilt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+        420px circle at var(--fx-x) var(--fx-y),
+        rgba(255, 255, 255, 0.34),
+        rgba(19, 143, 190, 0.06) 34%,
+        transparent 66%
+    );
+    transition: opacity 240ms ease;
+}
+
+[data-theme="dark"] .fx-tilt::before {
+    background: radial-gradient(
+        420px circle at var(--fx-x) var(--fx-y),
+        rgba(19, 143, 190, 0.2),
+        rgba(255, 196, 0, 0.045) 36%,
+        transparent 67%
+    );
+}
+
+.fx-tilt:hover {
+    z-index: 3;
+    box-shadow: 0 24px 56px rgba(16, 42, 67, 0.14);
+}
+
+.fx-tilt:hover::before {
+    opacity: 1;
+}
+
+.fx-tilt > * {
+    z-index: 1;
+}
+
+.page-about .mission-card.fx-tilt:hover,
+.page-services .service-card.fx-tilt:hover,
+.page-systems .system-card.fx-tilt:hover {
+    background-color: var(--bg-card);
+}
+
+.fx-tilt .pro-icon,
+.fx-tilt .service-icon,
+.fx-tilt .system-icon-box,
+.fx-tilt .card-icon-box {
+    transform: translateZ(24px);
+    transition: transform 220ms ease, color 220ms ease, background-color 220ms ease;
+}
+
+.fx-tilt:hover .pro-icon,
+.fx-tilt:hover .service-icon,
+.fx-tilt:hover .system-icon-box,
+.fx-tilt:hover .card-icon-box {
+    transform: translateZ(38px) scale(1.04);
+}
+
+.fx-control {
+    --fx-btn-x: 0px;
+    --fx-btn-y: 0px;
+    transform: translate3d(var(--fx-btn-x), var(--fx-btn-y), 0);
+    will-change: transform;
+    transition:
+        transform 160ms cubic-bezier(.2, .8, .2, 1),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.btn-primary.fx-control {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(180, 133, 0, 0.14);
+}
+
+.btn-primary.fx-control::after {
+    content: "";
+    position: absolute;
+    inset: -120% auto -120% -35%;
+    width: 28%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+    transform: rotate(16deg) translateX(-240%);
+    transition: transform 520ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.btn-primary.fx-control:hover::after {
+    transform: rotate(16deg) translateX(620%);
+}
+
+.btn-primary.fx-control:active,
+.btn-outline.fx-control:active {
+    transform: translate3d(var(--fx-btn-x), calc(var(--fx-btn-y) + 2px), 0) scale(0.985);
+}
+
+.fx-hero-depth {
+    perspective: 1300px;
+}
+
+.fx-hero-depth .hero-image-wrapper {
+    transform:
+        translate3d(var(--hero-x, 0), var(--hero-y, 0), 0)
+        rotateX(var(--hero-rx, 0deg))
+        rotateY(var(--hero-ry, 0deg));
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 220ms cubic-bezier(.2, .8, .2, 1), box-shadow 260ms ease;
+}
+
+.fx-hero-depth:hover .hero-image-wrapper {
+    box-shadow: 28px 32px 0 rgba(19, 143, 190, 0.12), 0 32px 70px rgba(16, 42, 67, 0.18);
+}
+
+.fx-hero-depth .hero-image-wrapper img {
+    transform: translateZ(12px) scale(1.015);
+}
+
+.fx-hero-depth .hero-floating-card {
+    transform: translateZ(62px);
+    box-shadow: 0 18px 40px rgba(16, 42, 67, 0.2);
+    transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.fx-hero-depth:hover .hero-floating-card.top-left {
+    transform: translate3d(-5px, -5px, 72px);
+}
+
+.fx-hero-depth:hover .hero-floating-card.bottom-right {
+    transform: translate3d(6px, 5px, 72px);
+}
+
+.inner-page .page-header-banner {
+    background-position: 0 0, center calc(43% + var(--banner-shift, 0px));
+    background-repeat: no-repeat;
+}
+
+.parallax-band {
+    background-position: center calc(50% + var(--parallax-shift, 0px));
+}
+
+.page-kicker,
+.section-tag {
+    position: relative;
+}
+
+.page-kicker::before,
+.section-tag::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    margin-right: 10px;
+    vertical-align: middle;
+    background: var(--primary-yellow);
+    transform-origin: left;
+    animation: accentLineIn 720ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes accentLineIn {
+    from { transform: scaleX(0); opacity: 0; }
+    to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+    .fx-tilt.fx-tilt,
+    .fx-control,
+    .fx-hero-depth .hero-image-wrapper,
+    .fx-hero-depth .hero-floating-card,
+    .fx-hero-depth:hover .hero-floating-card.top-left,
+    .fx-hero-depth:hover .hero-floating-card.bottom-right {
+        transform: none;
+        will-change: auto;
+    }
+
+    .fx-tilt:hover {
+        box-shadow: var(--shadow-sm);
+    }
+
+    .fx-tilt::before,
+    .btn-primary.fx-control::after {
+        display: none;
+    }
+
+    .inner-page .page-header-banner,
+    .parallax-band {
+        background-position: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fx-tilt.fx-tilt,
+    .fx-control,
+    .fx-hero-depth .hero-image-wrapper,
+    .fx-hero-depth .hero-floating-card {
+        transform: none !important;
+        transition: none !important;
+        will-change: auto;
+    }
+
+    .fx-tilt::before,
+    .btn-primary.fx-control::after {
+        display: none;
+    }
+
+    .page-kicker::before,
+    .section-tag::before {
+        animation: none;
+    }
+}
+
